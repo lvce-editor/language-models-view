@@ -9,8 +9,8 @@ export const create = (
   y: number,
   width: number,
   height: number,
-  args: any,
-  parentUid: any,
+  args: unknown,
+  parentUid: unknown,
   platform: number = 0,
 ): void => {
   const state: LanguageModelsState = {

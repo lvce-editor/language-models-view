@@ -1,4 +1,5 @@
+import type { LanguageModel } from '../LanguageModel/LanguageModel.ts'
 export interface SavedState {
   readonly filterValue: string
-  readonly models: readonly any[]
+  readonly models: readonly LanguageModel[]
 }

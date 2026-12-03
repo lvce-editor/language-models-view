@@ -19,13 +19,13 @@ export const selectTableRow = (state: LanguageModelsState, index: number): Langu
   // Update models - toggle selection on clicked model, clear others
   const updatedModels = models.map((model) => ({
     ...model,
-    selected: model.id === clickedModel.id ? !model.selected : false,
+    selected: model.id === clickedModel.id && !model.selected,
   }))
 
   // Update filtered models
   const updatedFilteredModels = filteredModels.map((model) => ({
     ...model,
-    selected: model.id === clickedModel.id ? !model.selected : false,
+    selected: model.id === clickedModel.id && !model.selected,
   }))
 
   return {

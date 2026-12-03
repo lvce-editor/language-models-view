@@ -2,6 +2,7 @@ import type { VirtualDomNode } from '@lvce-editor/virtual-dom-worker'
 import { VirtualDomElements } from '@lvce-editor/virtual-dom-worker'
 import type { LanguageModel } from '../../LanguageModel/LanguageModel.ts'
 import * as ClassNames from '../../ClassNames/ClassNames.ts'
+import * as LanguageModelsStrings from '../../LanguageModelsStrings/LanguageModelsStrings.ts'
 import { getCheckboxInput } from './GetCheckboxInput/GetCheckboxInput.ts'
 import { getTableRowClass } from './GetTableRowClass/GetTableRowClass.ts'
 
@@ -40,7 +41,7 @@ export const getModelRowVirtualDom = (model: LanguageModel): readonly VirtualDom
   },
   td,
   {
-    text: `in: ${model.inputContextSize}, out: ${model.outputContextSize}`,
+    text: LanguageModelsStrings.modelContextSize(model.inputContextSize, model.outputContextSize),
     type: VirtualDomElements.Text,
   },
 ]

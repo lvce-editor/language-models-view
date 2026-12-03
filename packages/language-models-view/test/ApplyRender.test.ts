@@ -110,10 +110,16 @@ test('applyRender should handle states with different models', () => {
   const newState = createMockState({
     models: [
       {
+        capabilities: { tools: false, vision: false },
+        deprecated: false,
         enabled: true,
         id: 'model-1',
+        inputContextSize: 200_000,
         name: 'Claude',
-      } as any,
+        outputContextSize: 4096,
+        provider: 'anthropic',
+        selected: false,
+      },
     ],
   })
   const diffResult: readonly number[] = [DiffType.RenderItems]
