@@ -222,7 +222,7 @@ test('isEqual returns false when both models and filteredModels are different', 
 })
 
 test('isEqual returns true with empty models arrays', () => {
-  const models: any[] = []
+  const models: LanguageModelsState['models'] = []
 
   const state1: LanguageModelsState = {
     cacheKey: 'disabled-models',

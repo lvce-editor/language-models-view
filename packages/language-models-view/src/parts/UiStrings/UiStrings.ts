@@ -9,3 +9,5 @@ export const ContextSize = 'Context Size'
 export const NoMatchingModels = 'No matching models have been found'
 export const EnableModel = 'Enable Model'
 export const DisableModel = 'Disable Model'
+
+export const ModelContextSize = 'in: {PH1}, out: {PH2}'

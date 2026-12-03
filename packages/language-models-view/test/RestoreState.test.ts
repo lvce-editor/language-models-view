@@ -3,66 +3,20 @@ import type { LanguageModelsState } from '../src/parts/LanguageModelsState/Langu
 import { createDefaultState } from '../src/parts/CreateDefaultState/CreateDefaultState.ts'
 import * as RestoreState from '../src/parts/RestoreState/RestoreState.ts'
 
-test('restoreState - should return original state when savedState is null', () => {
+test.each([null, undefined, 'invalid', 42, {}, []] as const)('leaves default state intact for %j', (savedState) => {
   const state = createDefaultState()
-  const result = RestoreState.restoreState(state, null)
-  expect(result).toEqual(state)
+  expect(RestoreState.restoreState(state, savedState)).toEqual(state)
 })
 
-test('restoreState - should return original state when savedState is undefined', () => {
-  const state = createDefaultState()
-  const result = RestoreState.restoreState(state, undefined)
-  expect(result).toEqual(state)
-})
-
-test('restoreState - should return original state when savedState is a string', () => {
-  const state = createDefaultState()
-  const result = RestoreState.restoreState(state, 'invalid')
-  expect(result).toEqual(state)
-})
-
-test('restoreState - should return original state when savedState is a number', () => {
-  const state = createDefaultState()
-  const result = RestoreState.restoreState(state, 42)
-  expect(result).toEqual(state)
-})
-
-test('restoreState - should return original state when savedState is empty object', () => {
-  const state = createDefaultState()
-  const result = RestoreState.restoreState(state, {})
-  expect(result).toEqual(state)
-})
-
-test('restoreState - should restore filterValue when it is a string', () => {
-  const state = createDefaultState()
-  const savedState = { filterValue: 'test filter' }
-  const result = RestoreState.restoreState(state, savedState)
-  expect(result.filterValue).toBe('test filter')
-})
-
-test('restoreState - should not restore filterValue when it is a number', () => {
-  const state = createDefaultState()
-  const savedState = { filterValue: 123 }
-  const result = RestoreState.restoreState(state, savedState)
-  expect(result.filterValue).toBe('')
-})
-
-test('restoreState - should not restore filterValue when it is null', () => {
-  const state = createDefaultState()
-  const savedState = { filterValue: null }
-  const result = RestoreState.restoreState(state, savedState)
-  expect(result.filterValue).toBe('')
-})
-
-test('restoreState - should restore filterValue and ignore other properties', () => {
-  const state = createDefaultState()
-  const savedState = {
-    filterValue: 'valid filter',
-    x: 'invalid',
-    y: 100,
-  }
-  const result = RestoreState.restoreState(state, savedState)
-  expect(result.filterValue).toBe('valid filter')
+test.each([
+  [{ filterValue: 'test filter' }, 'test filter'],
+  [{ filterValue: 123 }, ''],
+  [{ filterValue: null }, ''],
+  [{ filterValue: 'valid filter', x: 'invalid', y: 100 }, 'valid filter'],
+  [{ filterValue: '@#$%^&*()' }, '@#$%^&*()'],
+  [{ filterValue: '你好世界🌍' }, '你好世界🌍'],
+] as const)('restores a string filter from %j', (savedState, expected) => {
+  expect(RestoreState.restoreState(createDefaultState(), savedState).filterValue).toBe(expected)
 })
 
 test('restoreState - should ignore extra properties in savedState', () => {
@@ -74,8 +28,8 @@ test('restoreState - should ignore extra properties in savedState', () => {
   }
   const result = RestoreState.restoreState(state, savedState)
   expect(result.filterValue).toBe('test')
-  expect((result as any).extraProp).toBeUndefined()
-  expect((result as any).anotherExtra).toBeUndefined()
+  expect(result).not.toHaveProperty('extraProp')
+  expect(result).not.toHaveProperty('anotherExtra')
 })
 
 test('restoreState - should preserve other state properties', () => {
@@ -103,26 +57,6 @@ test('restoreState - should restore filterValue with empty string', () => {
   const savedState = { filterValue: '' }
   const result = RestoreState.restoreState(stateWithFilter, savedState)
   expect(result.filterValue).toBe('')
-})
-
-test('restoreState - should handle savedState that is an array', () => {
-  const state = createDefaultState()
-  const result = RestoreState.restoreState(state, [])
-  expect(result).toEqual(state)
-})
-
-test('restoreState - should restore filterValue with special characters', () => {
-  const state = createDefaultState()
-  const savedState = { filterValue: '@#$%^&*()' }
-  const result = RestoreState.restoreState(state, savedState)
-  expect(result.filterValue).toBe('@#$%^&*()')
-})
-
-test('restoreState - should restore filterValue with unicode characters', () => {
-  const state = createDefaultState()
-  const savedState = { filterValue: '你好世界🌍' }
-  const result = RestoreState.restoreState(state, savedState)
-  expect(result.filterValue).toBe('你好世界🌍')
 })
 
 test('restoreState - should not mutate original state', () => {

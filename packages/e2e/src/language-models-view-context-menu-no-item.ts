@@ -2,6 +2,7 @@ import type { Test } from '@lvce-editor/test-with-playwright'
 
 export const name = 'language-models-view-context-menu-no-item'
 
+// Requires model rows from the configured backend before exercising the context menu.
 export const skip = 1
 
 export const test: Test = async ({ Command, expect, Locator, Main }) => {
@@ -18,10 +19,9 @@ export const test: Test = async ({ Command, expect, Locator, Main }) => {
   const contextMenu = Locator('.ContextMenu')
 
   // Check if context menu is hidden or has no menu items
-  // @ts-ignore
+  // @ts-expect-error The pinned runner implements this visibility query without a declaration.
   const isHidden = await contextMenu.isHidden()
-  if (!isHidden) {
-    const menuItems = Locator('.ContextMenu .MenuItem')
-    await expect(menuItems).toHaveCount(0)
-  }
+  if (isHidden) return
+  const menuItems = Locator('.ContextMenu .MenuItem')
+  await expect(menuItems).toHaveCount(0)
 }

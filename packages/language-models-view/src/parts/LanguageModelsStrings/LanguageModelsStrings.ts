@@ -44,3 +44,6 @@ export const enableModel = (): string => {
 export const disableModel = (): string => {
   return I18nString.i18nString(UiStrings.DisableModel)
 }
+
+export const modelContextSize = (input: number, output: number): string =>
+  I18nString.i18nString(UiStrings.ModelContextSize, { PH1: input, PH2: output })

@@ -1,7 +1,8 @@
 import { ViewletCommand } from '@lvce-editor/constants'
 import type { LanguageModelsState } from '../LanguageModelsState/LanguageModelsState.ts'
+import type { RenderCommand } from '../RenderCommand/RenderCommand.ts'
 
-export const renderFocus = (oldState: LanguageModelsState, newState: LanguageModelsState): any => {
+export const renderFocus = (oldState: LanguageModelsState, newState: LanguageModelsState): RenderCommand | readonly [] => {
   if (newState.focused === 'none') {
     return []
   }
