@@ -2,11 +2,11 @@ import type { Test } from '@lvce-editor/test-with-playwright'
 
 export const name = 'language-models-view-filter-not-found'
 
-export const test: Test = async ({ Command, expect, Locator, Main }) => {
+export const test: Test = async ({ expect, LanguageModels, Locator, Main }) => {
   await Main.openUri('language-models:///1')
 
   // Search for a value that doesn't exist
-  await Command.execute('LanguageModels.handleFilterInput', 'nonexistentmodel12345xyz')
+  await LanguageModels.handleFilterInput('nonexistentmodel12345xyz')
 
   const noResultsRows = Locator('table')
   await expect(noResultsRows).toHaveCount(0)

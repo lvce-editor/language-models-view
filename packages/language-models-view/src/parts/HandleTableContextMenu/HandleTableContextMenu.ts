@@ -1,3 +1,4 @@
+import type { LanguageModel } from '../LanguageModel/LanguageModel.ts'
 import type { LanguageModelsState } from '../LanguageModelsState/LanguageModelsState.ts'
 import * as ComputeRowIndex from '../ComputeRowIndex/ComputeRowIndex.ts'
 import * as ContextMenu from '../ContextMenu/ContextMenu.ts'
@@ -12,7 +13,7 @@ export const handleTableContextMenu = async (state: LanguageModelsState, x: numb
   const rowIndex = ComputeRowIndex.computeRowIndex(relativeY, headerHeight, rowHeight)
 
   // Get the model at the computed row index
-  const model = filteredModels[rowIndex]
+  const model = filteredModels[rowIndex] as LanguageModel | undefined
 
   if (!model) {
     return state
