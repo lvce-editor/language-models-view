@@ -11,11 +11,6 @@ export const selectTableRow = (state: LanguageModelsState, index: number): Langu
   // Get the clicked model
   const clickedModel = filteredModels[index]
 
-  // Guard against undefined clickedModel
-  if (!clickedModel) {
-    return state
-  }
-
   // Update models - toggle selection on clicked model, clear others
   const updatedModels = models.map((model) => ({
     ...model,

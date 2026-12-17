@@ -12,6 +12,13 @@ export default defineConfig([
     },
   },
   {
+    // @lvce-editor/test-with-playwright 14.x pins @playwright/test 1.58.1; the override keeps the 1.60.0 that Node 26 CI needs
+    files: ['package.json'],
+    rules: {
+      'eslint-config/no-overrides': 'off',
+    },
+  },
+  {
     files: ['packages/language-models-view/test/**/*.ts'],
     rules: {
       'virtual-dom/prefer-merge-class-names': 'off',

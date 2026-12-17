@@ -19,9 +19,6 @@ export const handleCheckboxChange = async (
   }
 
   const model = models[rowIndex]
-  if (!model) {
-    return state
-  }
 
   const newEnabled = !targetCheckedBoolean
 
