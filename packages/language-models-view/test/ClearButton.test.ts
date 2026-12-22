@@ -4,7 +4,7 @@ import { getClearButton } from '../src/parts/ClearButton/GetClearButtonVirtualDo
 
 test('getClearButton returns button with correct properties when filterValue is empty', () => {
   const result = getClearButton('')
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       childCount: 1,
       className: 'SearchFieldButton SearchFieldButtonDisabled',
@@ -23,7 +23,7 @@ test('getClearButton returns button with correct properties when filterValue is 
 
 test('getClearButton returns button with correct properties when filterValue is not empty', () => {
   const result = getClearButton('search')
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       childCount: 1,
       className: 'SearchFieldButton',
@@ -43,5 +43,5 @@ test('getClearButton returns button with correct properties when filterValue is 
 test('getClearButton returns consistent results on multiple calls', () => {
   const result1 = getClearButton('test')
   const result2 = getClearButton('test')
-  expect(result1).toEqual(result2)
+  expect(result1).toStrictEqual(result2)
 })

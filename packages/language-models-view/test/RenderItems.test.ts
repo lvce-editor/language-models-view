@@ -32,7 +32,7 @@ test('renderItems should return SetDom2 command with empty DOM when initial is t
 
   const result = renderItems(oldState, newState)
 
-  expect(result).toEqual([ViewletCommand.SetDom2, 42, []])
+  expect(result).toStrictEqual([ViewletCommand.SetDom2, 42, []])
 })
 
 test('renderItems should return SetDom2 command with virtual DOM when initial is false', () => {

@@ -65,7 +65,7 @@ test('handleTableContextMenu calls ContextMenu.show2 with correct parameters', a
   const result = await handleTableContextMenu(state, 100, 120)
 
   expect(mockRpc.invocations).toHaveLength(1)
-  expect(mockRpc.invocations[0]).toEqual(['ContextMenu.show2', 42, 96, 100, 120, { menuId: 96, modelId: 'model-3' }])
+  expect(mockRpc.invocations[0]).toStrictEqual(['ContextMenu.show2', 42, 96, 100, 120, { menuId: 96, modelId: 'model-3' }])
   expect(result).toBe(state)
 })
 
@@ -160,7 +160,7 @@ test('handleTableContextMenu handles large coordinates', async () => {
 
   await handleTableContextMenu(state, 1920, 1090)
 
-  expect(mockRpc.invocations[0]).toEqual(['ContextMenu.show2', 77, 96, 1920, 1090, { menuId: 96, modelId: 'model-52' }])
+  expect(mockRpc.invocations[0]).toStrictEqual(['ContextMenu.show2', 77, 96, 1920, 1090, { menuId: 96, modelId: 'model-52' }])
 })
 
 test('handleTableContextMenu uses correct menu ID', async () => {

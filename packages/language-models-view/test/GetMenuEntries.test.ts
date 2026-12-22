@@ -76,7 +76,7 @@ test('getMenuEntries returns disable entry when specified model is enabled', () 
 
   expect(entries).toHaveLength(1)
   expect(entries[0].command).toBe('LanguageModels.disableModel')
-  expect(entries[0].args).toEqual(['gpt-4'])
+  expect(entries[0].args).toStrictEqual(['gpt-4'])
   expect(entries[0].id).toBe('disable-model')
   expect(entries[0].label).toBe(LanguageModelsStrings.disableModel())
   expect(entries[0].flags).toBe(0)
@@ -117,7 +117,7 @@ test('getMenuEntries returns enable entry when specified model is disabled', () 
 
   expect(entries).toHaveLength(1)
   expect(entries[0].command).toBe('LanguageModels.enableModel')
-  expect(entries[0].args).toEqual(['claude'])
+  expect(entries[0].args).toStrictEqual(['claude'])
   expect(entries[0].id).toBe('enable-model')
   expect(entries[0].label).toBe(LanguageModelsStrings.enableModel())
   expect(entries[0].flags).toBe(0)
@@ -193,7 +193,7 @@ test('getMenuEntries with multiple enabled models returns correct entry for spec
   const entries = getMenuEntries(state, { menuId: 96, modelId: 'gpt-4-turbo' })
 
   expect(entries).toHaveLength(1)
-  expect(entries[0].args).toEqual(['gpt-4-turbo'])
+  expect(entries[0].args).toStrictEqual(['gpt-4-turbo'])
   expect(entries[0].command).toBe('LanguageModels.disableModel')
 })
 
@@ -242,7 +242,7 @@ test('getMenuEntries with multiple disabled models returns correct entry for spe
   const entries = getMenuEntries(state, { menuId: 96, modelId: 'gpt-4-turbo' })
 
   expect(entries).toHaveLength(1)
-  expect(entries[0].args).toEqual(['gpt-4-turbo'])
+  expect(entries[0].args).toStrictEqual(['gpt-4-turbo'])
   expect(entries[0].command).toBe('LanguageModels.enableModel')
 })
 
@@ -302,7 +302,7 @@ test('getMenuEntries with filtered models works correctly', () => {
   const entries = getMenuEntries(state, { menuId: 96, modelId: 'claude' })
 
   expect(entries).toHaveLength(1)
-  expect(entries[0].args).toEqual(['claude'])
+  expect(entries[0].args).toStrictEqual(['claude'])
   expect(entries[0].command).toBe('LanguageModels.enableModel')
 })
 

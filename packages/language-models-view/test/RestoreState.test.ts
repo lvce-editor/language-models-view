@@ -5,7 +5,7 @@ import * as RestoreState from '../src/parts/RestoreState/RestoreState.ts'
 
 test.each([null, undefined, 'invalid', 42, {}, []] as const)('leaves default state intact for %j', (savedState) => {
   const state = createDefaultState()
-  expect(RestoreState.restoreState(state, savedState)).toEqual(state)
+  expect(RestoreState.restoreState(state, savedState)).toStrictEqual(state)
 })
 
 test.each([
@@ -64,5 +64,5 @@ test('restoreState - should not mutate original state', () => {
   const originalState = { ...state }
   const savedState = { filterValue: 'new' }
   RestoreState.restoreState(state, savedState)
-  expect(state).toEqual(originalState)
+  expect(state).toStrictEqual(originalState)
 })

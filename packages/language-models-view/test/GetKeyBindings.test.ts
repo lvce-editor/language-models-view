@@ -35,5 +35,5 @@ test('getKeyBindings should return consistent results', () => {
   const firstCall = getKeyBindings()
   const secondCall = getKeyBindings()
 
-  expect(firstCall).toEqual(secondCall)
+  expect(firstCall).toStrictEqual(secondCall)
 })

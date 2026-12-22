@@ -32,13 +32,13 @@ test('getTableBodyVirtualDom applies Selected class to selected model', () => {
 
   // Find the first table row (for selected model)
   const firstRow = result[1]
-  expect(firstRow.type).toEqual(VirtualDomElements.Tr)
-  expect(firstRow.className).toEqual('TableRowSelected TableRow')
+  expect(firstRow.type).toStrictEqual(VirtualDomElements.Tr)
+  expect(firstRow.className).toStrictEqual('TableRowSelected TableRow')
 
   // Find the second table row (for non-selected model) - now at index 12 due to 5 cells per row
   const secondRow = result[12]
-  expect(secondRow.type).toEqual(VirtualDomElements.Tr)
-  expect(secondRow.className).toEqual('TableRow')
+  expect(secondRow.type).toStrictEqual(VirtualDomElements.Tr)
+  expect(secondRow.className).toStrictEqual('TableRow')
 })
 
 test('getTableBodyVirtualDom does not apply Selected class when no model is selected', () => {
@@ -59,8 +59,8 @@ test('getTableBodyVirtualDom does not apply Selected class when no model is sele
 
   // Find the table row
   const row = result[1]
-  expect(row.type).toEqual(VirtualDomElements.Tr)
-  expect(row.className).toEqual('TableRow')
+  expect(row.type).toStrictEqual(VirtualDomElements.Tr)
+  expect(row.className).toStrictEqual('TableRow')
 })
 
 test('getTableBodyVirtualDom applies Selected class to multiple selected models', () => {
@@ -92,9 +92,9 @@ test('getTableBodyVirtualDom applies Selected class to multiple selected models'
 
   // Find the first table row
   const firstRow = result[1]
-  expect(firstRow.className).toEqual('TableRowSelected TableRow')
+  expect(firstRow.className).toStrictEqual('TableRowSelected TableRow')
 
   // Find the second table row - now at index 12 due to 5 cells per row
   const secondRow = result[12]
-  expect(secondRow.className).toEqual('TableRowSelected TableRow')
+  expect(secondRow.className).toStrictEqual('TableRowSelected TableRow')
 })

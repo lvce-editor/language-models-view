@@ -41,8 +41,8 @@ test.each([
   const models = initial.map((selected, index) => ({ ...fixtures[index], selected }))
   const state = { ...createDefaultState(), filteredModels: models, models, x: 0, y: viewY }
   const result = handleTableRowClick(state, button, 0, clickY)
-  expect(result.models.map((model) => model.selected)).toEqual(expected)
-  expect(result.filteredModels.map((model) => model.selected)).toEqual(expected)
+  expect(result.models.map((model) => model.selected)).toStrictEqual(expected)
+  expect(result.filteredModels.map((model) => model.selected)).toStrictEqual(expected)
 })
 
 test('handleTableRowClick preserves other state properties', () => {

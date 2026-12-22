@@ -33,7 +33,7 @@ test('handleFilterInput - empty filter returns all models', () => {
   const result = handleFilterInput(state, '')
 
   expect(result.filteredModels).toHaveLength(2)
-  expect(result.filteredModels).toEqual(models)
+  expect(result.filteredModels).toStrictEqual(models)
   expect(result.filterValue).toBe('')
 })
 
@@ -271,7 +271,7 @@ test('handleFilterInput - multiple matches', () => {
   const result = handleFilterInput(state, '3')
 
   expect(result.filteredModels).toHaveLength(2)
-  expect(result.filteredModels.map((m) => m.id)).toEqual(['gpt-3.5', 'gpt-3'])
+  expect(result.filteredModels.map((m) => m.id)).toStrictEqual(['gpt-3.5', 'gpt-3'])
 })
 
 test('handleFilterInput - preserves state immutability', () => {
@@ -292,7 +292,7 @@ test('handleFilterInput - preserves state immutability', () => {
   const originalState = { ...state }
   const result = handleFilterInput(state, 'gpt')
 
-  expect(state).toEqual(originalState)
+  expect(state).toStrictEqual(originalState)
   expect(result).not.toBe(state)
   expect(result.models).toBe(state.models)
 })

@@ -5,16 +5,8 @@ import * as DomEventListenerFunctions from '../DomEventListenerFunctions/DomEven
 export const renderEventListeners = (): readonly DomEventListener[] => {
   return [
     {
-      name: DomEventListenerFunctions.HandleBlur,
-      params: ['handleBlur'],
-    },
-    {
       name: DomEventListenerFunctions.HandleFilterInput,
       params: ['handleFilterInput', EventExpression.TargetValue],
-    },
-    {
-      name: DomEventListenerFunctions.HandleFocus,
-      params: ['handleFocus'],
     },
     {
       name: DomEventListenerFunctions.HandleAddModelsClick,

@@ -10,45 +10,27 @@ test('renderEventListeners should return an array', () => {
 
 test('renderEventListeners should return a readonly array', () => {
   const result = renderEventListeners()
-  expect([...result]).toEqual(result)
+  expect([...result]).toStrictEqual(result)
 })
 
-test('renderEventListeners should return 9 event listeners', () => {
+test('renderEventListeners should return 7 event listeners', () => {
   const result = renderEventListeners()
-  expect(result).toHaveLength(9)
-})
-
-test('renderEventListeners should include HandleBlur listener', () => {
-  const result = renderEventListeners()
-  const handleBlurListener = result.find((listener) => listener.name === DomEventListenerFunctions.HandleBlur)
-  expect(handleBlurListener).toEqual({
-    name: DomEventListenerFunctions.HandleBlur,
-    params: ['handleBlur'],
-  })
+  expect(result).toHaveLength(7)
 })
 
 test('renderEventListeners should include HandleFilterInput listener with EventExpression.TargetValue', () => {
   const result = renderEventListeners()
   const handleFilterInputListener = result.find((listener) => listener.name === DomEventListenerFunctions.HandleFilterInput)
-  expect(handleFilterInputListener).toEqual({
+  expect(handleFilterInputListener).toStrictEqual({
     name: DomEventListenerFunctions.HandleFilterInput,
     params: ['handleFilterInput', EventExpression.TargetValue],
-  })
-})
-
-test('renderEventListeners should include HandleFocus listener', () => {
-  const result = renderEventListeners()
-  const handleFocusListener = result.find((listener) => listener.name === DomEventListenerFunctions.HandleFocus)
-  expect(handleFocusListener).toEqual({
-    name: DomEventListenerFunctions.HandleFocus,
-    params: ['handleFocus'],
   })
 })
 
 test('renderEventListeners should include HandleAddModelsClick listener', () => {
   const result = renderEventListeners()
   const handleAddModelsClickListener = result.find((listener) => listener.name === DomEventListenerFunctions.HandleAddModelsClick)
-  expect(handleAddModelsClickListener).toEqual({
+  expect(handleAddModelsClickListener).toStrictEqual({
     name: DomEventListenerFunctions.HandleAddModelsClick,
     params: ['handleAddModelsClick'],
   })
@@ -57,7 +39,7 @@ test('renderEventListeners should include HandleAddModelsClick listener', () => 
 test('renderEventListeners should include HandleClearClick listener', () => {
   const result = renderEventListeners()
   const handleClearClickListener = result.find((listener) => listener.name === DomEventListenerFunctions.HandleClearClick)
-  expect(handleClearClickListener).toEqual({
+  expect(handleClearClickListener).toStrictEqual({
     name: DomEventListenerFunctions.HandleClearClick,
     params: ['handleClearClick'],
   })
@@ -66,7 +48,7 @@ test('renderEventListeners should include HandleClearClick listener', () => {
 test('renderEventListeners should include HandleContextMenu listener with preventDefault', () => {
   const result = renderEventListeners()
   const handleContextMenuListener = result.find((listener) => listener.name === DomEventListenerFunctions.HandleContextMenu)
-  expect(handleContextMenuListener).toEqual({
+  expect(handleContextMenuListener).toStrictEqual({
     name: DomEventListenerFunctions.HandleContextMenu,
     params: ['handleContextMenu', EventExpression.Button, EventExpression.ClientX, EventExpression.ClientY],
     preventDefault: true,
@@ -76,7 +58,7 @@ test('renderEventListeners should include HandleContextMenu listener with preven
 test('renderEventListeners should include HandleMouseDown listener with preventDefault and stopPropagation', () => {
   const result = renderEventListeners()
   const handleMouseDownListener = result.find((listener) => listener.name === DomEventListenerFunctions.HandleMouseDown)
-  expect(handleMouseDownListener).toEqual({
+  expect(handleMouseDownListener).toStrictEqual({
     name: DomEventListenerFunctions.HandleMouseDown,
     params: ['handleTableRowClick', EventExpression.Button, EventExpression.ClientX, EventExpression.ClientY],
     preventDefault: true,
@@ -87,7 +69,7 @@ test('renderEventListeners should include HandleMouseDown listener with preventD
 test('renderEventListeners should include HandleCheckboxChange listener with stopPropagation', () => {
   const result = renderEventListeners()
   const handleCheckboxChangeListener = result.find((listener) => listener.name === DomEventListenerFunctions.HandleCheckboxChange)
-  expect(handleCheckboxChangeListener).toEqual({
+  expect(handleCheckboxChangeListener).toStrictEqual({
     name: DomEventListenerFunctions.HandleCheckboxChange,
     params: ['handleCheckboxChange', EventExpression.TargetName, EventExpression.TargetValue],
     stopPropagation: true,
@@ -97,7 +79,7 @@ test('renderEventListeners should include HandleCheckboxChange listener with sto
 test('renderEventListeners should include HandleHeaderContextMenu listener with preventDefault', () => {
   const result = renderEventListeners()
   const handleHeaderContextMenuListener = result.find((listener) => listener.name === DomEventListenerFunctions.HandleHeaderContextMenu)
-  expect(handleHeaderContextMenuListener).toEqual({
+  expect(handleHeaderContextMenuListener).toStrictEqual({
     name: DomEventListenerFunctions.HandleHeaderContextMenu,
     params: ['handleHeaderContextMenu'],
     preventDefault: true,
@@ -107,7 +89,7 @@ test('renderEventListeners should include HandleHeaderContextMenu listener with 
 test('renderEventListeners should return consistent results on multiple calls', () => {
   const result1 = renderEventListeners()
   const result2 = renderEventListeners()
-  expect(result1).toEqual(result2)
+  expect(result1).toStrictEqual(result2)
 })
 
 test('renderEventListeners event listeners should have correct structure', () => {
@@ -123,10 +105,8 @@ test('renderEventListeners event listeners should have correct structure', () =>
 test('renderEventListeners should have listeners in expected order', () => {
   const result = renderEventListeners()
   const names = result.map((listener) => listener.name)
-  expect(names).toEqual([
-    DomEventListenerFunctions.HandleBlur,
+  expect(names).toStrictEqual([
     DomEventListenerFunctions.HandleFilterInput,
-    DomEventListenerFunctions.HandleFocus,
     DomEventListenerFunctions.HandleAddModelsClick,
     DomEventListenerFunctions.HandleClearClick,
     DomEventListenerFunctions.HandleContextMenu,

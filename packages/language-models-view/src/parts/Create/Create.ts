@@ -1,5 +1,5 @@
 import type { LanguageModelsState } from '../LanguageModelsState/LanguageModelsState.ts'
-import * as ExplorerStates from '../LanguageModelsViewStates/LanguageModelsViewStates.ts'
+import * as LanguageModelsViewStates from '../LanguageModelsViewStates/LanguageModelsViewStates.ts'
 
 // TODO parentUid might ot be needed
 export const create = (
@@ -31,5 +31,5 @@ export const create = (
     x,
     y,
   }
-  ExplorerStates.set(id, state, state)
+  LanguageModelsViewStates.set(id, state, state)
 }

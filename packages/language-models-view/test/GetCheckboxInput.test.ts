@@ -20,7 +20,7 @@ const createMockLanguageModel = (overrides: Partial<LanguageModel> = {}): Langua
 test('getCheckboxInput should return checkbox input node for enabled model', () => {
   const model = createMockLanguageModel({ enabled: true, id: 'model-1' })
   const result = getCheckboxInput(model)
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     checked: true,
     inputType: 'checkbox',
     name: 'model-1',
@@ -32,7 +32,7 @@ test('getCheckboxInput should return checkbox input node for enabled model', () 
 test('getCheckboxInput should return checkbox input node for disabled model', () => {
   const model = createMockLanguageModel({ enabled: false, id: 'model-2' })
   const result = getCheckboxInput(model)
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     checked: false,
     inputType: 'checkbox',
     name: 'model-2',

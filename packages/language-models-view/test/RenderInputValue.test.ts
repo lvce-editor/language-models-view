@@ -20,7 +20,7 @@ test('RenderInputValue.renderInputValue should return the correct command array'
 
   const result = RenderInputValue.renderInputValue(oldState, newState)
 
-  expect(result).toEqual([ViewletCommand.SetValueByName, 42, 'LanguageModelsFilter', 'new input value'])
+  expect(result).toStrictEqual([ViewletCommand.SetValueByName, 42, 'LanguageModelsFilter', 'new input value'])
 })
 
 test('RenderInputValue.renderInputValue should use newState values', () => {
@@ -65,7 +65,7 @@ test('RenderInputValue.renderInputValue should handle empty filter value', () =>
 
   const result = RenderInputValue.renderInputValue(oldState, newState)
 
-  expect(result).toEqual([ViewletCommand.SetValueByName, 5, 'LanguageModelsFilter', ''])
+  expect(result).toStrictEqual([ViewletCommand.SetValueByName, 5, 'LanguageModelsFilter', ''])
 })
 
 test('RenderInputValue.renderInputValue should return array format', () => {

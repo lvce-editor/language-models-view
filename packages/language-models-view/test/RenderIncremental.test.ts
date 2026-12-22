@@ -86,7 +86,7 @@ test('renderIncremental with empty models', () => {
 
   const result = renderIncremental(oldState, newState)
 
-  expect(result).toEqual([ViewletCommand.SetPatches, 2, expect.any(Array)])
+  expect(result).toStrictEqual([ViewletCommand.SetPatches, 2, expect.any(Array)])
 })
 
 test('renderIncremental with enabled models', () => {
