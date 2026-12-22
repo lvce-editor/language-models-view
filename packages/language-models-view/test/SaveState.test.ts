@@ -34,7 +34,7 @@ test('saveState should extract filterValue and models from state', () => {
   const result = saveState(state)
 
   expect(result.filterValue).toBe('test-filter')
-  expect(result.models).toEqual([model])
+  expect(result.models).toStrictEqual([model])
 })
 
 test('saveState should return empty models when state has no models', () => {
@@ -46,7 +46,7 @@ test('saveState should return empty models when state has no models', () => {
   const result = saveState(state)
 
   expect(result.filterValue).toBe('search')
-  expect(result.models).toEqual([])
+  expect(result.models).toStrictEqual([])
 })
 
 test('saveState should return empty filterValue when not set', () => {
@@ -76,7 +76,7 @@ test('saveState should handle multiple models', () => {
   const result = saveState(state)
 
   expect(result.models).toHaveLength(3)
-  expect(result.models).toEqual(models)
+  expect(result.models).toStrictEqual(models)
 })
 
 test('saveState should only return filterValue and models properties', () => {
@@ -88,7 +88,7 @@ test('saveState should only return filterValue and models properties', () => {
 
   const result = saveState(state)
 
-  expect(Object.keys(result)).toEqual(['filterValue', 'models'])
+  expect(Object.keys(result)).toStrictEqual(['filterValue', 'models'])
 })
 
 test('saveState should not include other state properties in result', () => {
@@ -127,7 +127,7 @@ test('saveState preserves model properties exactly', () => {
 
   const result = saveState(state)
 
-  expect(result.models[0]).toEqual(model)
+  expect(result.models[0]).toStrictEqual(model)
   expect(result.models[0].id).toBe('gpt-4')
   expect(result.models[0].name).toBe('GPT-4')
   expect(result.models[0].provider).toBe('openai')

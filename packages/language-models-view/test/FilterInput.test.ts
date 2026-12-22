@@ -4,7 +4,7 @@ import { getFilterInput } from '../src/parts/FilterInput/GetFilterInputVirtualDo
 
 test('getFilterInput returns input element with correct properties', () => {
   const result = getFilterInput()
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     autocomplete: 'off',
     className: 'InputBox LanguageModelsFilter',
     inputType: 'search',
@@ -18,5 +18,5 @@ test('getFilterInput returns input element with correct properties', () => {
 test('getFilterInput returns consistent results on multiple calls', () => {
   const result1 = getFilterInput()
   const result2 = getFilterInput()
-  expect(result1).toEqual(result2)
+  expect(result1).toStrictEqual(result2)
 })

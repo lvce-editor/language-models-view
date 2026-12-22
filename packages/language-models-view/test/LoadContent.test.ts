@@ -35,7 +35,7 @@ test('loadContent should fetch models and set initial to false', async () => {
   expect(result.initial).toBe(false)
   expect(Array.isArray(result.models)).toBe(true)
   expect(result.models.length).toBeGreaterThan(0)
-  expect(result.filteredModels).toEqual(result.models)
+  expect(result.filteredModels).toStrictEqual(result.models)
 })
 
 test('loadContent should return new state with fetched models', async () => {
@@ -57,7 +57,7 @@ test('loadContent should set filteredModels to fetched models', async () => {
   const state = createMockState()
   const result = await loadContent(state)
 
-  expect(result.filteredModels).toEqual(result.models)
+  expect(result.filteredModels).toStrictEqual(result.models)
 })
 
 test('loadContent should preserve other state properties', async () => {
@@ -146,7 +146,7 @@ test('loadContent should override models from original state', async () => {
   const state = createMockState({ filteredModels: oldModels, models: oldModels })
   const result = await loadContent(state)
 
-  expect(result.models).not.toEqual(oldModels)
+  expect(result.models).not.toStrictEqual(oldModels)
   expect(result.models.length).toBeGreaterThan(0)
   // Verify that actual models were loaded (not the old mock)
   expect(result.models[0].id).not.toBe('old-model')
@@ -157,6 +157,6 @@ test('loadContent should override filteredModels from original state', async () 
   const state = createMockState({ filteredModels: oldModels, models: oldModels })
   const result = await loadContent(state)
 
-  expect(result.filteredModels).not.toEqual(oldModels)
-  expect(result.filteredModels).toEqual(result.models)
+  expect(result.filteredModels).not.toStrictEqual(oldModels)
+  expect(result.filteredModels).toStrictEqual(result.models)
 })

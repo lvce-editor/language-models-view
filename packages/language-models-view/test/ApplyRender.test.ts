@@ -18,7 +18,7 @@ test('applyRender should return empty array when diffResult is empty', () => {
 
   const result = ApplyRender.applyRender(oldState, newState, diffResult)
 
-  expect(result).toEqual([])
+  expect(result).toStrictEqual([])
 })
 
 test('applyRender should process single diff type', () => {

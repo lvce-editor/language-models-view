@@ -4,7 +4,7 @@ import { getAddModelsButton } from '../src/parts/AddModelsButton/GetAddModelsBut
 
 test('getAddModelsButton returns button with correct properties', () => {
   const result = getAddModelsButton()
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       childCount: 1,
       className: 'Button ButtonPrimary',
@@ -22,5 +22,5 @@ test('getAddModelsButton returns button with correct properties', () => {
 test('getAddModelsButton returns consistent results on multiple calls', () => {
   const result1 = getAddModelsButton()
   const result2 = getAddModelsButton()
-  expect(result1).toEqual(result2)
+  expect(result1).toStrictEqual(result2)
 })

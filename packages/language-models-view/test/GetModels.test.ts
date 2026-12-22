@@ -36,7 +36,7 @@ test('getModels should return models with correct properties', async () => {
 test('getModels should return specific models', async () => {
   const models = await GetModels.getModels()
 
-  expect(models).toEqual([
+  expect(models).toStrictEqual([
     {
       capabilities: { tools: true, vision: true },
       deprecated: false,

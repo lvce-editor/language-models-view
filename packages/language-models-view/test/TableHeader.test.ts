@@ -5,7 +5,7 @@ import { getTableHeaderVirtualDom } from '../src/parts/TableHeader/GetTableHeade
 
 test('getTableHead returns thead element', () => {
   const result = getTableHead()
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     childCount: 1,
     type: VirtualDomElements.THead,
   })
@@ -13,7 +13,7 @@ test('getTableHead returns thead element', () => {
 
 test('getTableHeaderVirtualDom returns array with all header elements', () => {
   const result = getTableHeaderVirtualDom('')
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       childCount: 1,
       type: VirtualDomElements.THead,
@@ -79,5 +79,5 @@ test('getTableHeaderVirtualDom returns array with 10 elements', () => {
 test('getTableHeaderVirtualDom returns consistent results on multiple calls', () => {
   const result1 = getTableHeaderVirtualDom('')
   const result2 = getTableHeaderVirtualDom('')
-  expect(result1).toEqual(result2)
+  expect(result1).toStrictEqual(result2)
 })

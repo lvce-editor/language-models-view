@@ -6,7 +6,7 @@ import { getLanguageModelsVirtualDom } from '../src/parts/GetLanguageModelsVirtu
 
 test('getLanguageModelsVirtualDom returns correct structure for empty models', () => {
   const result = getLanguageModelsVirtualDom([], '')
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       childCount: 2,
       className: 'LanguageModels',
@@ -83,7 +83,7 @@ test('getLanguageModelsVirtualDom returns correct structure for single model', (
     },
   ]
   const result = getLanguageModelsVirtualDom(models, '')
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       childCount: 2,
       className: 'LanguageModels',
@@ -286,7 +286,7 @@ test('getLanguageModelsVirtualDom returns correct structure for multiple models'
     },
   ]
   const result = getLanguageModelsVirtualDom(models, '')
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       childCount: 2,
       className: 'LanguageModels',
@@ -532,7 +532,7 @@ test('getLanguageModelsVirtualDom returns consistent results on multiple calls w
   ]
   const result1 = getLanguageModelsVirtualDom(models, '')
   const result2 = getLanguageModelsVirtualDom(models, '')
-  expect(result1).toEqual(result2)
+  expect(result1).toStrictEqual(result2)
 })
 
 test('getLanguageModelsVirtualDom includes filter input', () => {
@@ -552,7 +552,7 @@ test('getLanguageModelsVirtualDom includes filter input', () => {
   const result = getLanguageModelsVirtualDom(models, '')
   const filterInput = result.find((node) => node.type === VirtualDomElements.Input)
   expect(filterInput).toBeDefined()
-  expect(filterInput?.className).toEqual('InputBox LanguageModelsFilter')
+  expect(filterInput?.className).toStrictEqual('InputBox LanguageModelsFilter')
 })
 
 test('getLanguageModelsVirtualDom includes table header', () => {

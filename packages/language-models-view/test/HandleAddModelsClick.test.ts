@@ -12,7 +12,7 @@ test('handleAddModelsClick adds a dummy model', () => {
 
   const result = handleAddModelsClick(state)
   expect(result.models).toHaveLength(1)
-  expect(result.models[0].capabilities).toEqual({ tools: false, vision: false })
+  expect(result.models[0].capabilities).toStrictEqual({ tools: false, vision: false })
   expect(result.models[0].name).toBe('Dummy Model')
   expect(result.models[0].provider).toBe('mock-provider')
   expect(result.models[0].enabled).toBe(true)

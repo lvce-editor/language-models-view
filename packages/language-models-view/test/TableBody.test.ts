@@ -6,7 +6,7 @@ import { getTableBody, getTableBodyVirtualDom } from '../src/parts/TableBody/Get
 
 test('getTableBody returns tbody element with correct childCount for empty array', () => {
   const result = getTableBody([])
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     childCount: 0,
     className: 'TableBody',
     onMouseDown: DomEventListenerFunctions.HandleMouseDown,
@@ -29,7 +29,7 @@ test('getTableBody returns tbody element with correct childCount for single mode
     },
   ]
   const result = getTableBody(models)
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     childCount: 1,
     className: 'TableBody',
     onMouseDown: DomEventListenerFunctions.HandleMouseDown,
@@ -74,7 +74,7 @@ test('getTableBody returns tbody element with correct childCount for multiple mo
     },
   ]
   const result = getTableBody(models)
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     childCount: 3,
     className: 'TableBody',
     onMouseDown: DomEventListenerFunctions.HandleMouseDown,
@@ -84,7 +84,7 @@ test('getTableBody returns tbody element with correct childCount for multiple mo
 
 test('getTableBodyVirtualDom returns empty array for empty models', () => {
   const result = getTableBodyVirtualDom([])
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       childCount: 0,
       className: 'TableBody',
@@ -109,7 +109,7 @@ test('getTableBodyVirtualDom returns correct structure for single model', () => 
     },
   ]
   const result = getTableBodyVirtualDom(models)
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       childCount: 1,
       className: 'TableBody',
@@ -198,7 +198,7 @@ test('getTableBodyVirtualDom returns correct structure for multiple models', () 
     },
   ]
   const result = getTableBodyVirtualDom(models)
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       childCount: 2,
       className: 'TableBody',
@@ -330,5 +330,5 @@ test('getTableBodyVirtualDom returns consistent results on multiple calls with s
   ]
   const result1 = getTableBodyVirtualDom(models)
   const result2 = getTableBodyVirtualDom(models)
-  expect(result1).toEqual(result2)
+  expect(result1).toStrictEqual(result2)
 })

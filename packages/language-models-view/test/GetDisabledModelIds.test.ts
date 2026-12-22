@@ -30,7 +30,7 @@ test('getDisabledModelIds returns empty array when all models are enabled', () =
 
   const result = getDisabledModelIds(models)
 
-  expect(result).toEqual([])
+  expect(result).toStrictEqual([])
 })
 
 test('getDisabledModelIds returns all ids when all models are disabled', () => {
@@ -61,7 +61,7 @@ test('getDisabledModelIds returns all ids when all models are disabled', () => {
 
   const result = getDisabledModelIds(models)
 
-  expect(result).toEqual(['gpt-4', 'claude'])
+  expect(result).toStrictEqual(['gpt-4', 'claude'])
 })
 
 test('getDisabledModelIds returns disabled model ids from mixed array', () => {
@@ -103,7 +103,7 @@ test('getDisabledModelIds returns disabled model ids from mixed array', () => {
 
   const result = getDisabledModelIds(models)
 
-  expect(result).toEqual(['claude', 'palm'])
+  expect(result).toStrictEqual(['claude', 'palm'])
 })
 
 test('getDisabledModelIds returns empty array for empty input', () => {
@@ -111,7 +111,7 @@ test('getDisabledModelIds returns empty array for empty input', () => {
 
   const result = getDisabledModelIds(models)
 
-  expect(result).toEqual([])
+  expect(result).toStrictEqual([])
 })
 
 test('getDisabledModelIds returns single disabled model id', () => {
@@ -131,5 +131,5 @@ test('getDisabledModelIds returns single disabled model id', () => {
 
   const result = getDisabledModelIds(models)
 
-  expect(result).toEqual(['gpt-4'])
+  expect(result).toStrictEqual(['gpt-4'])
 })
